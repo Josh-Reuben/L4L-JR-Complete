@@ -1,0 +1,503 @@
+/* ============================================
+   MARKET SEGMENTS CAROUSEL - CSS
+   Lead4Life - "Who We Serve" Section
+   ============================================ */
+
+/* --------------------------------------------
+   Section Container
+   -------------------------------------------- */
+.market-carousel-section {
+    background: linear-gradient(180deg, #FDFCFA 0%, #F8F6F3 50%, #FDFCFA 100%);
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 0 80px 0;
+}
+
+/* Dynamic gradient overlay - changes color with each slide */
+.market-carousel-gradient-overlay {
+    position: absolute;
+    inset: 0;
+    transition: all 1s ease-out;
+    pointer-events: none;
+}
+
+/* --------------------------------------------
+   Section Header
+   -------------------------------------------- */
+.market-carousel-header {
+    text-align: center;
+    margin-bottom: 24px;
+    z-index: 10;
+}
+
+.market-carousel-header h2 {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0 0 8px 0;
+}
+
+.market-carousel-header p {
+    font-size: 1.1rem;
+    color: #64748b;
+    margin: 0;
+}
+
+@media (min-width: 768px) {
+    .market-carousel-header h2 {
+        font-size: 3.5rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .market-carousel-header h2 {
+        font-size: 4rem;
+    }
+}
+
+/* --------------------------------------------
+   Carousel Container & Track
+   -------------------------------------------- */
+.market-carousel-container {
+    position: relative;
+    width: 100vw;
+    height: 62vh;
+    overflow: visible;
+}
+
+.market-carousel-track {
+    display: flex;
+    height: 100%;
+    align-items: center;
+    transition: transform 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Utility class to disable transitions (used for instant jumps) */
+.market-carousel-track.no-transition {
+    transition: none !important;
+}
+
+/* --------------------------------------------
+   Card Styles
+   -------------------------------------------- */
+.market-carousel-card {
+    flex: 0 0 auto;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    transition: all 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    cursor: pointer;
+}
+
+/* Dark gradient overlay on cards for text readability */
+.market-carousel-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.15) 50%, rgba(0,0,0,0.02) 100%);
+    z-index: 1;
+    transition: all 0.4s ease;
+}
+
+/* --- Large Screens (1200px+) --- */
+@media (min-width: 1200px) {
+    .market-carousel-card {
+        width: 38vw;
+        opacity: 0.6;
+        transform: scale(0.75);
+        border-radius: 50px;
+        margin: 0;
+    }
+    
+    .market-carousel-card.active {
+        width: 52vw;
+        opacity: 1;
+        transform: scale(1);
+        z-index: 3;
+        border-radius: 25px;
+        margin: 0 3vw;
+        box-shadow: 0 25px 80px rgba(0, 0, 0, 0.12);
+    }
+}
+
+/* --- Desktop (992px - 1199px) --- */
+@media (min-width: 992px) and (max-width: 1199px) {
+    .market-carousel-card {
+        width: 36vw;
+        opacity: 0.6;
+        transform: scale(0.75);
+        border-radius: 45px;
+        margin: 0;
+    }
+    
+    .market-carousel-card.active {
+        width: 50vw;
+        opacity: 1;
+        transform: scale(1);
+        z-index: 3;
+        border-radius: 25px;
+        margin: 0 3vw;
+        box-shadow: 0 25px 80px rgba(0, 0, 0, 0.12);
+    }
+}
+
+/* --- Tablet (768px - 991px) --- */
+@media (min-width: 768px) and (max-width: 991px) {
+    .market-carousel-card {
+        width: 35vw;
+        opacity: 0.7;
+        transform: scale(0.8);
+        border-radius: 35px;
+        margin: 0;
+    }
+    
+    .market-carousel-card.active {
+        width: 50vw;
+        opacity: 1;
+        transform: scale(1);
+        z-index: 3;
+        border-radius: 25px;
+        margin: 0 2.5vw;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+    }
+}
+
+/* --- Mobile (below 768px) --- */
+@media (max-width: 767px) {
+    .market-carousel-container {
+        height: 58vh;
+    }
+    
+    .market-carousel-card {
+        width: 85vw;
+        opacity: 1;
+        border-radius: 25px;
+        margin: 0 7.5vw;
+        transform: scale(1);
+    }
+
+    .market-carousel-card.active {
+        box-shadow: 0 15px 50px rgba(0, 0, 0, 0.12);
+    }
+}
+
+/* --------------------------------------------
+   Card Content
+   -------------------------------------------- */
+.market-carousel-card-content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 24px;
+    z-index: 2;
+}
+
+@media (min-width: 768px) {
+    .market-carousel-card-content {
+        padding: 32px;
+    }
+}
+
+/* --- Badge (MARKET 01, etc.) --- */
+.market-carousel-card-badge {
+    display: inline-block;
+    align-self: center;
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50px;
+    color: white;
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    /* Hidden by default, shown when active */
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.5s ease 0.2s;
+}
+
+.market-carousel-card.active .market-carousel-card-badge {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Main Content (Title + Description) --- */
+.market-carousel-card-main {
+    text-align: center;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* Hidden by default, shown when active */
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s ease 0.3s;
+}
+
+.market-carousel-card.active .market-carousel-card-main {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.market-carousel-card-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: white;
+    margin: 0 0 12px 0;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    line-height: 1.2;
+}
+
+@media (min-width: 768px) {
+    .market-carousel-card-title {
+        font-size: 2.8rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .market-carousel-card-title {
+        font-size: 3.5rem;
+    }
+}
+
+.market-carousel-card-description {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.6;
+    max-width: 450px;
+    margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+    .market-carousel-card-description {
+        font-size: 1.1rem;
+    }
+}
+
+/* --- Footer (Explore Button) --- */
+.market-carousel-card-footer {
+    align-self: center;
+    /* Hidden by default, shown when active */
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.5s ease 0.4s;
+}
+
+.market-carousel-card.active .market-carousel-card-footer {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.market-carousel-explore-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50px;
+    color: white;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.market-carousel-explore-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+    border-color: rgba(255, 255, 255, 0.4);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.market-carousel-explore-btn svg {
+    transition: transform 0.3s ease;
+}
+
+.market-carousel-explore-btn:hover svg {
+    transform: translateX(4px);
+}
+
+/* --------------------------------------------
+   Navigation Arrows
+   -------------------------------------------- */
+.market-carousel-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 20;
+    padding: 14px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.market-carousel-nav:hover {
+    background: white;
+    transform: translateY(-50%) scale(1.1);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+.market-carousel-nav-prev {
+    left: 20px;
+}
+
+.market-carousel-nav-next {
+    right: 20px;
+}
+
+@media (min-width: 1024px) {
+    .market-carousel-nav-prev {
+        left: 40px;
+    }
+    .market-carousel-nav-next {
+        right: 40px;
+    }
+}
+
+/* Hide arrows on mobile (use swipe instead) */
+@media (max-width: 767px) {
+    .market-carousel-nav {
+        display: none;
+    }
+}
+
+.market-carousel-nav svg {
+    width: 20px;
+    height: 20px;
+    color: #334155;
+}
+
+/* --------------------------------------------
+   Bottom Controls Container
+   -------------------------------------------- */
+.market-carousel-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin-top: 24px;
+    z-index: 10;
+}
+
+/* --- Pagination Dots --- */
+.market-carousel-dots {
+    display: flex;
+    gap: 10px;
+}
+
+.market-carousel-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #d1d5db;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    padding: 0;
+}
+
+.market-carousel-dot:hover {
+    background: #9ca3af;
+    transform: scale(1.2);
+}
+
+/* Active dot expands and shows gradient */
+.market-carousel-dot.active {
+    width: 36px;
+    border-radius: 5px;
+    background: linear-gradient(90deg, var(--dot-color-start), var(--dot-color-end));
+}
+
+/* --- Progress Counter --- */
+.market-carousel-progress {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.9rem;
+    color: #64748b;
+}
+
+.market-carousel-progress-current {
+    font-size: 1.4rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, var(--counter-color-start), var(--counter-color-end));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.market-carousel-progress-bar {
+    width: 80px;
+    height: 2px;
+    background: #e5e7eb;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.market-carousel-progress-fill {
+    height: 100%;
+    transition: width 0.5s ease, background 0.5s ease;
+}
+
+/* --- Navigation Pills --- */
+.market-carousel-pills {
+    display: none;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 1200px;
+}
+
+/* Show pills only on desktop */
+@media (min-width: 1024px) {
+    .market-carousel-pills {
+        display: flex;
+    }
+}
+
+.market-carousel-pill {
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid #e5e7eb;
+    background: white;
+    color: #64748b;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.market-carousel-pill:hover {
+    background: #fafafa;
+    color: #334155;
+    border-color: #d1d5db;
+}
+
+/* Active pill shows gradient background */
+.market-carousel-pill.active {
+    background: linear-gradient(90deg, var(--pill-color-start), var(--pill-color-end));
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}

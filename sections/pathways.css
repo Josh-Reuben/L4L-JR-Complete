@@ -1,0 +1,370 @@
+/* ===============================================
+   PATHWAYS SECTION (Lead4Life & LifeClub Previews)
+   Premium section-based design (NOT cards)
+   =============================================== */
+
+.section-pathways {
+    background: linear-gradient(to bottom, #f8f9fa 0%, #ffffff 50%, #f8f9fa 100%);
+    padding: var(--spacing-2xl) 0;
+    position: relative;
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+}
+
+/* Light Blue Variant for LifeClub */
+.section-pathways-blue {
+    background: linear-gradient(to bottom, #e8f4f8 0%, #f0f8fc 50%, #e8f4f8 100%);
+}
+
+.section-pathways-blue .pathway-eyebrow {
+    background: linear-gradient(135deg, var(--lead4life-blue), var(--lead4life-purple));
+}
+
+.pathway-block {
+    margin-bottom: var(--spacing-2xl);
+    position: relative;
+}
+
+.pathway-block:last-child {
+    margin-bottom: 0;
+}
+
+.pathway-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: var(--spacing-2xl);
+    align-items: start;
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+/* Alternate layout */
+.pathway-block:nth-child(even) .pathway-grid {
+    direction: rtl;
+}
+
+.pathway-block:nth-child(even) .pathway-content,
+.pathway-block:nth-child(even) .pathway-images {
+    direction: ltr;
+}
+
+/* Content - Premium Typography */
+.pathway-content {
+    max-width: 600px;
+}
+
+.pathway-eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    color: var(--neutral-white);
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--lead4life-blue), var(--lead4life-purple));
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: var(--spacing-sm);
+    box-shadow: 0 2px 8px rgba(73, 101, 164, 0.25);
+}
+
+.pathway-title {
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    font-weight: 800;
+    color: var(--primary-navy);
+    margin-bottom: var(--spacing-sm);
+    line-height: 1.2;
+    font-family: var(--font-heading);
+    letter-spacing: -0.01em;
+}
+
+.pathway-description {
+    font-size: var(--font-size-base);
+    color: var(--neutral-dark);
+    line-height: 1.7;
+    margin-bottom: var(--spacing-lg);
+    font-weight: 400;
+}
+
+/* Features List - Premium Checkmarks */
+.pathway-features {
+    list-style: none;
+    margin-bottom: var(--spacing-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+.pathway-features li {
+    padding: var(--spacing-xs);
+    font-size: var(--font-size-sm);
+    color: var(--neutral-dark);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.pathway-features li:hover {
+    padding-left: var(--spacing-md);
+    color: var(--primary-navy);
+}
+
+.pathway-features li::before {
+    content: '✓';
+    color: var(--neutral-white);
+    background: linear-gradient(135deg, var(--lead4life-green), var(--lead4life-blue));
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(198, 211, 39, 0.3);
+}
+
+/* Premium Pathway Button */
+.btn-pathway {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: 12px 28px;
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    border-radius: 50px;
+    background: linear-gradient(135deg, var(--primary-navy), var(--primary-navy-dark));
+    color: var(--neutral-white);
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(26, 44, 78, 0.25);
+}
+
+.btn-pathway svg {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-pathway:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(26, 44, 78, 0.35);
+    background: linear-gradient(135deg, var(--primary-navy-dark), var(--primary-navy));
+}
+
+.btn-pathway:hover svg {
+    transform: translateX(4px);
+}
+
+/* Outline variant for LifeClub */
+.btn-pathway-outline {
+    background: transparent;
+    color: var(--primary-navy);
+    border-color: var(--primary-navy);
+    box-shadow: 0 4px 14px rgba(26, 44, 78, 0.15);
+}
+
+.btn-pathway-outline:hover {
+    background: var(--primary-navy);
+    color: var(--neutral-white);
+    border-color: var(--primary-navy);
+}
+
+/* Images Grid */
+.pathway-images {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-sm);
+    grid-template-rows: auto auto;
+}
+
+.pathway-image {
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-base);
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+/* Staggered animation delays */
+.pathway-image:first-child {
+    animation-delay: 0.1s;
+}
+
+.pathway-image:nth-child(2) {
+    animation-delay: 0.3s;
+}
+
+.pathway-image:nth-child(3) {
+    animation-delay: 0.5s;
+}
+
+.pathway-image:hover {
+    transform: translateY(0) scale(1.02);
+    box-shadow: var(--shadow-lg);
+}
+
+.pathway-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.pathway-image:first-child {
+    grid-column: 1 / -1;
+    height: 280px;
+}
+
+.pathway-image:nth-child(2),
+.pathway-image:nth-child(3) {
+    height: 220px;
+}
+
+/* ===============================================
+   RESPONSIVE DESIGN
+   =============================================== */
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .pathway-grid {
+        padding: 0 30px;
+    }
+}
+
+/* Medium Tablet */
+@media (max-width: 968px) {
+    .section-pathways {
+        padding: var(--spacing-xl) 0;
+        min-height: auto;
+    }
+
+    .pathway-block {
+        margin-bottom: var(--spacing-xl);
+    }
+
+    .pathway-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-xl);
+    }
+
+    .pathway-block:nth-child(even) .pathway-grid {
+        direction: ltr;
+    }
+
+    .pathway-content {
+        max-width: 100%;
+    }
+
+    .pathway-title {
+        font-size: clamp(1.5rem, 4vw, 2rem);
+    }
+
+    .pathway-images {
+        grid-template-columns: 1fr;
+    }
+
+    .pathway-image:first-child {
+        grid-column: 1;
+        height: 280px;
+    }
+
+    .pathway-image:nth-child(2),
+    .pathway-image:nth-child(3) {
+        height: 200px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .section-pathways {
+        padding: var(--spacing-xl) 0;
+    }
+
+    .pathway-block {
+        margin-bottom: var(--spacing-xl);
+    }
+
+    .pathway-grid {
+        padding: 0 20px;
+    }
+
+    .pathway-eyebrow {
+        font-size: 10px;
+        padding: 5px 14px;
+    }
+
+    .pathway-title {
+        font-size: 1.5rem;
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .pathway-description {
+        font-size: var(--font-size-base);
+        margin-bottom: var(--spacing-md);
+    }
+
+    .pathway-features {
+        margin-bottom: var(--spacing-lg);
+    }
+
+    .pathway-features li {
+        padding: var(--spacing-xs);
+        font-size: var(--font-size-sm);
+    }
+
+    .pathway-features li::before {
+        width: 20px;
+        height: 20px;
+        font-size: 12px;
+    }
+
+    .btn-pathway {
+        padding: 10px 24px;
+        font-size: var(--font-size-sm);
+        width: 100%;
+        justify-content: center;
+    }
+
+    .pathway-images {
+        gap: var(--spacing-sm);
+    }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+    .pathway-grid {
+        padding: 0 15px;
+    }
+
+    .pathway-title {
+        font-size: 1.375rem;
+    }
+
+    .pathway-features li {
+        gap: var(--spacing-sm);
+    }
+}
+
+/* ===============================================
+   ANIMATIONS
+   =============================================== */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

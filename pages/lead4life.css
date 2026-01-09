@@ -1,0 +1,96 @@
+/* ===============================================
+   LEAD4LIFE PAGE SPECIFIC STYLES
+   =============================================== */
+
+/* Market Blocks (Schools/Business/Community) */
+.market-blocks {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: var(--spacing-xl);
+    margin-top: var(--spacing-2xl);
+}
+
+.market-block {
+    position: relative;
+    height: 450px;
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform var(--transition-base);
+    box-shadow: var(--shadow-md);
+}
+
+.market-block:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-xl);
+}
+
+.market-block-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: transform var(--transition-slow);
+}
+
+.market-block:hover .market-block-bg {
+    transform: scale(1.1);
+}
+
+.market-block-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        to bottom,
+        rgba(45, 95, 63, 0.3) 0%,
+        rgba(45, 95, 63, 0.9) 100%
+    );
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: var(--spacing-xl);
+    color: var(--neutral-white);
+}
+
+.market-block h3 {
+    font-size: var(--font-size-3xl);
+    color: var(--neutral-white);
+    margin-bottom: var(--spacing-sm);
+}
+
+.market-block p {
+    font-size: var(--font-size-base);
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: var(--spacing-md);
+}
+
+.market-block-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    color: var(--neutral-white);
+    font-weight: 600;
+    font-size: var(--font-size-base);
+    transition: gap var(--transition-base);
+}
+
+.market-block:hover .market-block-link {
+    gap: var(--spacing-sm);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .market-blocks {
+        grid-template-columns: 1fr;
+    }
+
+    .market-block {
+        height: 350px;
+    }
+}

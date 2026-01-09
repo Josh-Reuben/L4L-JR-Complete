@@ -1,0 +1,342 @@
+/* ===============================================
+   MARKET SEGMENTS CAROUSEL
+   Beautiful glassmorphism carousel showcasing 7 market segments
+   =============================================== */
+
+.section-market-segments {
+    padding: 6rem 0;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Header */
+.segments-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 4rem;
+}
+
+.segments-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    color: #1a1a1a;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+.segments-subtitle {
+    font-size: 1.25rem;
+    color: #6b7280;
+    font-weight: 400;
+}
+
+/* Carousel Wrapper */
+.segments-carousel-wrapper {
+    position: relative;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 4rem;
+}
+
+/* Carousel Container */
+.segments-carousel {
+    overflow: hidden;
+    position: relative;
+}
+
+.segments-track {
+    display: flex;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    gap: 2rem;
+}
+
+/* Segment Card */
+.segment-card {
+    flex: 0 0 calc(33.333% - 1.333rem); /* 3 cards visible */
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 24px;
+    padding: 3rem 2rem;
+    text-align: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+    position: relative;
+    overflow: hidden;
+}
+
+.segment-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.05), rgba(37, 99, 235, 0));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 0;
+}
+
+.segment-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.15);
+    border-color: rgba(37, 99, 235, 0.3);
+}
+
+.segment-card:hover::before {
+    opacity: 1;
+}
+
+.segment-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Icon */
+.segment-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 1.5rem;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: white;
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.3);
+    transition: all 0.3s ease;
+}
+
+.segment-card:hover .segment-icon {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 12px 32px rgba(37, 99, 235, 0.4);
+}
+
+/* Name */
+.segment-name {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 1rem;
+}
+
+/* Description */
+.segment-description {
+    font-size: 1rem;
+    color: #6b7280;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    min-height: 48px;
+}
+
+/* Glassmorphism Button */
+.glass-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.875rem 1.75rem;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(37, 99, 235, 0.2);
+    border-radius: 50px;
+    color: #2563eb;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 16px rgba(37, 99, 235, 0.1);
+}
+
+.glass-button:hover {
+    background: rgba(37, 99, 235, 1);
+    color: white;
+    transform: translateX(4px);
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.3);
+    border-color: rgba(37, 99, 235, 1);
+}
+
+.glass-button i {
+    transition: transform 0.3s ease;
+}
+
+.glass-button:hover i {
+    transform: translateX(4px);
+}
+
+/* Navigation Buttons with Glassmorphism */
+.segments-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 56px;
+    height: 56px;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: #2563eb;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+}
+
+.segments-nav:hover {
+    background: rgba(37, 99, 235, 1);
+    color: white;
+    transform: translateY(-50%) scale(1.1);
+    box-shadow: 0 12px 32px rgba(37, 99, 235, 0.3);
+}
+
+.segments-nav-prev {
+    left: 0;
+}
+
+.segments-nav-next {
+    right: 0;
+}
+
+.segments-nav:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* Indicators */
+.segments-indicators {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 3rem;
+}
+
+.indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(107, 114, 128, 0.3);
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 0;
+}
+
+.indicator:hover {
+    background: rgba(37, 99, 235, 0.5);
+    transform: scale(1.2);
+}
+
+.indicator.active {
+    background: #2563eb;
+    width: 32px;
+    border-radius: 6px;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .segment-card {
+        flex: 0 0 calc(50% - 1rem); /* 2 cards on tablets */
+    }
+}
+
+@media (max-width: 768px) {
+    .section-market-segments {
+        padding: 4rem 0;
+    }
+
+    .segments-title {
+        font-size: 2rem;
+    }
+
+    .segments-subtitle {
+        font-size: 1.1rem;
+    }
+
+    .segments-carousel-wrapper {
+        padding: 0 3rem;
+    }
+
+    .segment-card {
+        flex: 0 0 100%; /* 1 card on mobile */
+    }
+
+    .segments-nav {
+        width: 48px;
+        height: 48px;
+        font-size: 1.25rem;
+    }
+
+    .segment-icon {
+        width: 64px;
+        height: 64px;
+        font-size: 1.75rem;
+    }
+
+    .segment-name {
+        font-size: 1.25rem;
+    }
+
+    .segment-description {
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .segments-carousel-wrapper {
+        padding: 0 2.5rem;
+    }
+
+    .segments-nav {
+        width: 40px;
+        height: 40px;
+        font-size: 1.1rem;
+    }
+
+    .segments-nav-prev {
+        left: -8px;
+    }
+
+    .segments-nav-next {
+        right: -8px;
+    }
+
+    .segment-card {
+        padding: 2.5rem 1.5rem;
+    }
+}
+
+/* Animation on scroll */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.segment-card {
+    animation: fadeInUp 0.6s ease-out backwards;
+}
+
+.segment-card:nth-child(1) { animation-delay: 0.1s; }
+.segment-card:nth-child(2) { animation-delay: 0.2s; }
+.segment-card:nth-child(3) { animation-delay: 0.3s; }
+.segment-card:nth-child(4) { animation-delay: 0.4s; }
+.segment-card:nth-child(5) { animation-delay: 0.5s; }
+.segment-card:nth-child(6) { animation-delay: 0.6s; }
+.segment-card:nth-child(7) { animation-delay: 0.7s; }

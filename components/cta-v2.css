@@ -1,0 +1,197 @@
+/* =============================================
+   CTA V2 - Image Based with Glassmorphism
+   Full-width image card with overlay
+   ============================================= */
+
+/* =============================================
+   SECTION CONTAINER
+   ============================================= */
+.cta-section-v2 {
+    background: linear-gradient(180deg, white 0%, #f8f5f0 100%);
+    position: relative;
+    overflow: visible;
+    padding: clamp(60px, 10vw, 120px) 0;
+}
+
+.container-v2 {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 4vw, 40px);
+}
+
+.cta-card-v2 {
+    position: relative;
+    width: 100%;
+    height: 450px;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.12);
+}
+
+/* =============================================
+   BACKGROUND IMAGE
+   ============================================= */
+.cta-v2-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1600&q=80');
+    background-size: cover;
+    background-position: center top;
+    z-index: 1;
+}
+
+/* Dark Overlay */
+.cta-v2-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(45, 55, 72, 0.4);
+    z-index: 2;
+}
+
+/* =============================================
+   CONTENT
+   ============================================= */
+.cta-v2-content {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 100%;
+    padding: 50px 40px;
+}
+
+.cta-v2-title {
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    font-weight: 600;
+    color: white;
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.cta-v2-title span {
+    display: block;
+}
+
+.cta-v2-description {
+    font-size: clamp(0.9rem, 1.5vw, 1rem);
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.7;
+    max-width: 520px;
+    margin-bottom: 36px;
+}
+
+/* =============================================
+   GLASSMORPHISM BUTTON
+   ============================================= */
+.cta-v2-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 300px;
+    padding: 16px 16px 16px 32px;
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 16px;
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    gap: 60px;
+}
+
+.cta-v2-btn:hover {
+    background: rgba(255, 255, 255, 0.28);
+    border-color: rgba(255, 255, 255, 0.4);
+    transform: translateY(-3px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+
+.cta-v2-btn-text {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+}
+
+.cta-v2-btn-arrow {
+    width: 48px;
+    height: 48px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    flex-shrink: 0;
+}
+
+.cta-v2-btn:hover .cta-v2-btn-arrow {
+    background: rgba(255, 255, 255, 0.22);
+    transform: translateX(4px);
+}
+
+.cta-v2-btn-arrow svg {
+    width: 22px;
+    height: 22px;
+    stroke: white;
+    fill: none;
+    stroke-width: 2;
+}
+
+/* =============================================
+   RESPONSIVE DESIGN
+   ============================================= */
+@media (max-width: 768px) {
+    .cta-card-v2 {
+        height: 400px;
+    }
+
+    .cta-v2-btn {
+        min-width: 260px;
+        gap: 40px;
+        padding: 14px 14px 14px 28px;
+    }
+
+    .cta-v2-btn-arrow {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+@media (max-width: 480px) {
+    .cta-card-v2 {
+        height: 380px;
+        border-radius: 20px;
+    }
+
+    .cta-v2-content {
+        padding: 40px 24px;
+    }
+
+    .cta-v2-btn {
+        min-width: 230px;
+        padding: 12px 12px 12px 24px;
+        gap: 30px;
+    }
+
+    .cta-v2-btn-arrow {
+        width: 40px;
+        height: 40px;
+    }
+
+    .cta-v2-btn-text {
+        font-size: 0.75rem;
+    }
+}

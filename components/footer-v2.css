@@ -1,0 +1,331 @@
+/* ========================================
+   FOOTER V2 - CLEAN & PROFESSIONAL
+   Inspired by Beyond UI, Lead4Life Aqua Palette
+   ======================================== */
+
+/* Color Variables */
+:root {
+    --foam-white: #E8FBFF;
+    --seafoam-bloom: #9FE7E7;
+    --shallow-reef: #6ECBD3;
+    --pelagic-blue: #289FB7;
+    --abyss-teal: #146B8C;
+    --keel-black: #0F1A1B;
+}
+
+/* Font Import */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Outfit:wght@400;500;600;700&display=swap');
+
+/* ========================================
+   FOOTER STRUCTURE
+   ======================================== */
+
+.footer-v2 {
+    background-color: var(--foam-white);
+    font-family: 'DM Sans', sans-serif;
+    padding: 0;
+    position: relative;
+}
+
+/* Subtle top border accent */
+.footer-v2::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--pelagic-blue), var(--shallow-reef), var(--seafoam-bloom));
+}
+
+/* Main Footer Content */
+.footer-v2-main {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 90px 80px 70px;
+    display: grid;
+    grid-template-columns: 400px 1fr;
+    gap: 100px;
+}
+
+/* ========================================
+   BRAND SECTION (Left Side)
+   ======================================== */
+
+.footer-v2-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.footer-v2-logo {
+    height: 70px;
+    width: auto;
+    object-fit: contain;
+    object-position: left;
+}
+
+.footer-v2-tagline {
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: #4a5568;
+    margin: 0;
+    max-width: 350px;
+}
+
+/* Contact Details */
+.footer-v2-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 8px;
+}
+
+.footer-v2-contact-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 1.05rem;
+    color: #4a5568;
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.footer-v2-contact-item:hover {
+    color: var(--pelagic-blue);
+}
+
+.footer-v2-contact-item i {
+    font-size: 1.2rem;
+    color: var(--pelagic-blue);
+    width: 22px;
+    text-align: center;
+}
+
+/* ========================================
+   LINKS SECTION (Right Side - 4 Columns)
+   ======================================== */
+
+.footer-v2-columns {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+}
+
+.footer-v2-column {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Column Titles with Underline */
+.footer-v2-column-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--keel-black);
+    margin: 0 0 24px 0;
+    padding-bottom: 14px;
+    position: relative;
+    display: inline-block;
+}
+
+.footer-v2-column-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 32px;
+    height: 2.5px;
+    background: var(--pelagic-blue);
+    border-radius: 2px;
+    transition: width 0.3s ease, background 0.3s ease;
+}
+
+.footer-v2-column:hover .footer-v2-column-title::after {
+    width: 50px;
+    background: linear-gradient(90deg, var(--pelagic-blue), var(--shallow-reef));
+}
+
+/* Column Links */
+.footer-v2-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.footer-v2-links li a {
+    font-size: 1.05rem;
+    color: #5a6a7a;
+    text-decoration: none;
+    transition: color 0.25s ease, transform 0.25s ease;
+    display: inline-block;
+}
+
+.footer-v2-links li a:hover {
+    color: var(--pelagic-blue);
+    transform: translateX(3px);
+}
+
+/* ========================================
+   FOOTER BOTTOM BAR
+   ======================================== */
+
+.footer-v2-bottom {
+    border-top: 1px solid rgba(158, 231, 231, 0.5);
+    background: rgba(232, 251, 255, 0.6);
+}
+
+.footer-v2-bottom-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 30px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Copyright & Legal Links */
+.footer-v2-copyright-section {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.footer-v2-copyright {
+    font-size: 1rem;
+    color: #6b7a8a;
+    margin: 0;
+}
+
+.footer-v2-legal-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.footer-v2-legal-divider {
+    color: #9ca3af;
+    font-size: 1rem;
+}
+
+.footer-v2-legal-links a {
+    font-size: 1rem;
+    color: #6b7a8a;
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.footer-v2-legal-links a:hover {
+    color: var(--pelagic-blue);
+}
+
+/* Social Icons */
+.footer-v2-social {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.footer-v2-social-icon {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid rgba(20, 107, 140, 0.25);
+    border-radius: 10px;
+    color: var(--abyss-teal);
+    font-size: 1.3rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    background: transparent;
+}
+
+.footer-v2-social-icon:hover {
+    background: var(--pelagic-blue);
+    border-color: var(--pelagic-blue);
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(40, 159, 183, 0.3);
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+@media (max-width: 1100px) {
+    .footer-v2-main {
+        grid-template-columns: 1fr;
+        gap: 50px;
+        padding: 60px 40px 40px;
+    }
+
+    .footer-v2-brand {
+        max-width: 400px;
+    }
+
+    .footer-v2-columns {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+    }
+
+    .footer-v2-bottom-content {
+        padding: 20px 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-v2-main {
+        padding: 50px 24px 35px;
+        gap: 40px;
+    }
+
+    .footer-v2-columns {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 35px 25px;
+    }
+
+    .footer-v2-bottom-content {
+        flex-direction: column;
+        gap: 20px;
+        padding: 24px;
+        text-align: center;
+    }
+
+    .footer-v2-copyright-section {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .footer-v2-legal-links {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer-v2-main {
+        padding: 40px 20px 30px;
+    }
+
+    .footer-v2-columns {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .footer-v2-tagline {
+        max-width: 100%;
+    }
+
+    .footer-v2-social {
+        gap: 12px;
+    }
+
+    .footer-v2-social-icon {
+        width: 42px;
+        height: 42px;
+    }
+}

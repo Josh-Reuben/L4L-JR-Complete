@@ -1,0 +1,113 @@
+/* ===============================================
+   EXPERIENTIAL TILES SECTION
+   =============================================== */
+
+.section-experiential {
+    background-color: var(--neutral-white);
+}
+
+/* Navy Variant */
+.section-experiential-navy {
+    background: linear-gradient(135deg, #0a1428 0%, #1a2844 50%, #0a1428 100%);
+}
+
+.section-experiential-navy .section-title {
+    color: var(--neutral-white);
+}
+
+.section-experiential-navy .section-subtitle {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.experiential-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+.experiential-tile {
+    position: relative;
+    height: 350px;
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform var(--transition-base);
+}
+
+.experiential-tile:hover {
+    transform: translateY(-10px);
+}
+
+.experiential-tile-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: transform var(--transition-slow);
+}
+
+.experiential-tile:hover .experiential-tile-bg {
+    transform: scale(1.1);
+}
+
+.experiential-tile-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        to bottom,
+        rgba(45, 95, 63, 0.4) 0%,
+        rgba(45, 95, 63, 0.9) 100%
+    );
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: var(--spacing-xl);
+    color: var(--neutral-white);
+}
+
+.experiential-tile-icon {
+    width: 50px;
+    height: 50px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: var(--border-radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--spacing-md);
+}
+
+.experiential-tile-icon svg {
+    width: 28px;
+    height: 28px;
+    color: var(--neutral-white);
+}
+
+.experiential-tile h3 {
+    font-size: var(--font-size-2xl);
+    color: var(--neutral-white);
+    margin-bottom: var(--spacing-sm);
+}
+
+.experiential-tile p {
+    font-size: var(--font-size-base);
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 0;
+    opacity: 0.8;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .experiential-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .experiential-tile {
+        height: 300px;
+    }
+}

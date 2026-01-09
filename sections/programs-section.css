@@ -1,0 +1,562 @@
+/* ============================================
+   LEAD4LIFE - PROGRAMS SECTION
+   Namespace: l4l-programs-
+   Version: 1.0
+   ============================================ */
+
+/* ============================================
+   SECTION CONTAINER
+============================================ */
+.l4l-programs-section {
+    --l4l-font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --l4l-font-heading: 'Poppins', 'Inter', sans-serif;
+    --l4l-bg-section: #F8FAFA;
+    --l4l-card-bg: #FFFFFF;
+    --l4l-card-border: rgba(0, 0, 0, 0.06);
+    --l4l-shallow-reef: #6ECBD3;
+    --l4l-pelagic-blue: #289FB7;
+    --l4l-abyss-teal: #146B8C;
+    --l4l-text-dark: #1a1a1a;
+    --l4l-text-light: #6b6b6b;
+    --l4l-text-white: #FFFFFF;
+    --l4l-transition-smooth: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    --l4l-transition-bounce: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    min-height: 95vh;
+    padding: 40px 3%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--l4l-bg-section);
+    font-family: var(--l4l-font-primary);
+    box-sizing: border-box;
+}
+
+.l4l-programs-section *,
+.l4l-programs-section *::before,
+.l4l-programs-section *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ============================================
+   HEADER
+============================================ */
+.l4l-programs-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.l4l-programs-title {
+    font-family: var(--l4l-font-heading);
+    font-size: clamp(2.4rem, 5vw, 3.5rem);
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: var(--l4l-text-dark);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+.l4l-programs-highlight {
+    background: linear-gradient(
+        135deg,
+        #C95E2F 0%,
+        #DB2777 25%,
+        #7C3AED 50%,
+        #059669 75%,
+        #289FB7 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+    display: inline-block;
+}
+
+.l4l-programs-highlight::before {
+    content: 'Transformational';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        transparent 40%,
+        rgba(255, 255, 255, 0.6) 50%,
+        transparent 60%,
+        transparent 100%
+    );
+    background-size: 200% 100%;
+    background-position: -100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: shimmerSweep 5s ease-out 0s infinite;
+    pointer-events: none;
+    z-index: 1;
+    filter: blur(0.5px);
+    mix-blend-mode: screen;
+}
+
+.l4l-programs-subtitle {
+    font-family: var(--l4l-font-primary);
+    font-size: clamp(1rem, 1.6vw, 1.1rem);
+    font-weight: 400;
+    color: var(--l4l-text-light);
+    max-width: 550px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+/* ============================================
+   CARDS CONTAINER
+============================================ */
+.l4l-programs-cards {
+    display: flex;
+    gap: 16px;
+    height: 480px;
+    max-width: 1500px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* ============================================
+   INDIVIDUAL CARD
+============================================ */
+.l4l-programs-card {
+    flex: 1;
+    min-width: 0;
+    background: var(--l4l-card-bg);
+    border-radius: 20px;
+    padding: 32px 28px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: 
+        flex 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+        box-shadow 0.4s ease-out,
+        transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--l4l-card-border);
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.04);
+}
+
+.l4l-programs-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.l4l-programs-card:not(.active):hover {
+    transform: translateY(-3px) scale(1.02);
+}
+
+/* ============================================
+   DIAGONAL GRID PATTERN
+============================================ */
+.l4l-programs-card-pattern {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    opacity: 1;
+    transition: opacity 0.4s ease-out;
+    z-index: 1;
+    background-image: 
+        repeating-linear-gradient(
+            45deg,
+            transparent,
+            transparent 30px,
+            rgba(110, 203, 211, 0.07) 30px,
+            rgba(110, 203, 211, 0.07) 31px
+        ),
+        repeating-linear-gradient(
+            -45deg,
+            transparent,
+            transparent 30px,
+            rgba(40, 159, 183, 0.05) 30px,
+            rgba(40, 159, 183, 0.05) 31px
+        );
+}
+
+.l4l-programs-card.active .l4l-programs-card-pattern {
+    opacity: 0;
+}
+
+/* ============================================
+   BACKGROUND IMAGE
+============================================ */
+.l4l-programs-card-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transform: scale(1.05);
+    transition: 
+        opacity 0.5s ease-out,
+        transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 2;
+}
+
+.l4l-programs-card-bg::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.25) 0%,
+        rgba(0, 0, 0, 0.55) 60%,
+        rgba(0, 0, 0, 0.8) 100%
+    );
+}
+
+/* ============================================
+   CARD CONTENT
+============================================ */
+.l4l-programs-card-content {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* ============================================
+   ICON
+============================================ */
+.l4l-programs-card-icon {
+    width: 56px;
+    height: 56px;
+    background: var(--l4l-bg-section);
+    border: 1px solid var(--l4l-card-border);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    transition: 
+        background 0.4s ease-out,
+        border-color 0.4s ease-out,
+        transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.4s ease-out;
+}
+
+.l4l-programs-card-icon i {
+    font-size: 1.5rem;
+    color: var(--l4l-abyss-teal);
+    transition: 
+        color 0.4s ease-out,
+        transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+        filter 0.4s ease-out;
+}
+
+/* ============================================
+   TITLE
+============================================ */
+.l4l-programs-card-title {
+    font-family: var(--l4l-font-heading);
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--l4l-text-dark);
+    margin-bottom: 10px;
+    line-height: 1.3;
+    transition: 
+        font-size 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+        color 0.4s ease-out 0.1s;
+}
+
+/* ============================================
+   TEASER
+============================================ */
+.l4l-programs-card-teaser {
+    font-family: var(--l4l-font-primary);
+    font-size: 0.95rem;
+    color: var(--l4l-text-light);
+    line-height: 1.5;
+    opacity: 1;
+    max-height: 50px;
+    overflow: hidden;
+    transition: 
+        opacity 0.15s ease-out,
+        max-height 0.3s ease-out;
+}
+
+/* ============================================
+   DESCRIPTION
+============================================ */
+.l4l-programs-card-description {
+    font-family: var(--l4l-font-primary);
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.7;
+    margin-top: auto;
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transform: translateY(10px);
+    transition: 
+        opacity 0.4s ease-out 0.15s,
+        max-height 0.5s ease-out,
+        transform 0.4s ease-out 0.15s;
+}
+
+/* ============================================
+   CTA LINK
+============================================ */
+.l4l-programs-card-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255, 255, 255, 0.9);
+    font-family: var(--l4l-font-primary);
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-top: 20px;
+    opacity: 0;
+    transform: translateY(12px);
+    text-decoration: none;
+    transition: 
+        opacity 0.4s ease-out 0.25s,
+        transform 0.4s ease-out 0.25s,
+        color 0.2s ease,
+        gap 0.2s ease;
+}
+
+.l4l-programs-card-cta:hover {
+    color: #FFFFFF;
+    gap: 12px;
+}
+
+.l4l-programs-card-cta i {
+    font-size: 1.1rem;
+}
+
+/* ============================================
+   ACTIVE STATE
+============================================ */
+.l4l-programs-card.active {
+    flex: 2.5;
+}
+
+.l4l-programs-card.active .l4l-programs-card-bg {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.l4l-programs-card.active .l4l-programs-card-icon {
+    background: rgba(255, 255, 255, 0.95);
+    border-color: transparent;
+    transform: scale(1.08);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    animation: iconContainerGlow 2.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.l4l-programs-card.active .l4l-programs-card-icon i {
+    color: var(--l4l-abyss-teal);
+    transform: scale(1.1);
+    animation: iconPulse 2.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.l4l-programs-card.active .l4l-programs-card-title {
+    font-size: 1.55rem;
+    color: var(--l4l-text-white);
+}
+
+.l4l-programs-card.active .l4l-programs-card-teaser {
+    opacity: 0;
+    max-height: 0;
+    pointer-events: none;
+}
+
+.l4l-programs-card.active .l4l-programs-card-description {
+    opacity: 1;
+    max-height: 180px;
+    transform: translateY(0);
+}
+
+.l4l-programs-card.active .l4l-programs-card-cta {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.3s;
+}
+
+/* ============================================
+   INACTIVE CARDS
+============================================ */
+.l4l-programs-card:not(.active):has(~ .active),
+.l4l-programs-card.active ~ .l4l-programs-card {
+    flex: 0.75;
+}
+
+.l4l-programs-card:not(.active) .l4l-programs-card-title {
+    font-size: 1.2rem;
+}
+
+.l4l-programs-card:not(.active) .l4l-programs-card-description {
+    transition: 
+        opacity 0.2s ease-out,
+        max-height 0.3s ease-out,
+        transform 0.2s ease-out;
+}
+
+.l4l-programs-card:not(.active) .l4l-programs-card-cta {
+    transition: 
+        opacity 0.15s ease-out,
+        transform 0.15s ease-out;
+}
+
+/* ============================================
+   LOADING ANIMATION
+============================================ */
+.l4l-programs-card {
+    opacity: 0;
+    transform: translateY(25px);
+    animation: l4lProgramsFadeIn 0.5s ease forwards;
+}
+
+.l4l-programs-card:nth-child(1) { animation-delay: 0.1s; }
+.l4l-programs-card:nth-child(2) { animation-delay: 0.2s; }
+.l4l-programs-card:nth-child(3) { animation-delay: 0.3s; }
+.l4l-programs-card:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes l4lProgramsFadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes iconPulse {
+    0%, 100% {
+        transform: scale(1.1) rotate(0deg) translateY(0);
+        filter: drop-shadow(0 0 8px rgba(20, 107, 140, 0.4));
+    }
+    25% {
+        transform: scale(1.16) rotate(-4deg) translateY(-2px);
+        filter: drop-shadow(0 0 12px rgba(20, 107, 140, 0.6));
+    }
+    50% {
+        transform: scale(1.22) rotate(0deg) translateY(-4px);
+        filter: drop-shadow(0 0 16px rgba(20, 107, 140, 0.7));
+    }
+    75% {
+        transform: scale(1.16) rotate(4deg) translateY(-2px);
+        filter: drop-shadow(0 0 12px rgba(20, 107, 140, 0.6));
+    }
+}
+
+@keyframes iconContainerGlow {
+    0%, 100% {
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15),
+                    0 0 15px rgba(20, 107, 140, 0.25);
+    }
+    50% {
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15),
+                    0 0 25px rgba(20, 107, 140, 0.45),
+                    0 0 35px rgba(20, 107, 140, 0.3);
+    }
+}
+
+@keyframes shimmerSweep {
+    0% {
+        background-position: -100% 0;
+        opacity: 0;
+    }
+    12% {
+        opacity: 1;
+    }
+    23% {
+        background-position: 200% 0;
+        opacity: 0;
+    }
+    100% {
+        background-position: 200% 0;
+        opacity: 0;
+    }
+}
+
+/* ============================================
+   RESPONSIVE - TABLET
+============================================ */
+@media (max-width: 1024px) {
+    .l4l-programs-cards {
+        gap: 12px;
+        height: 440px;
+    }
+
+    .l4l-programs-card {
+        padding: 24px 20px;
+    }
+}
+
+/* ============================================
+   RESPONSIVE - MOBILE
+============================================ */
+@media (max-width: 768px) {
+    .l4l-programs-section {
+        min-height: auto;
+        padding: 40px 3%;
+    }
+
+    .l4l-programs-cards {
+        flex-direction: column;
+        height: auto;
+        gap: 12px;
+    }
+
+    .l4l-programs-card {
+        flex: none !important;
+        height: 90px;
+        padding: 20px 24px;
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .l4l-programs-card.active {
+        height: auto;
+        min-height: 280px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .l4l-programs-card-content {
+        flex-direction: row;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .l4l-programs-card.active .l4l-programs-card-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .l4l-programs-card-icon {
+        margin-bottom: 0;
+        flex-shrink: 0;
+        width: 48px;
+        height: 48px;
+    }
+
+    .l4l-programs-card.active .l4l-programs-card-icon {
+        margin-bottom: 20px;
+    }
+
+    .l4l-programs-card-teaser {
+        display: none;
+    }
+
+    .l4l-programs-card-description {
+        margin-top: 16px;
+    }
+}

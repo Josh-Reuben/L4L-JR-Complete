@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Development Wheel - Standalone</title>
+    <link rel="stylesheet" href="development-wheel.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="development-wheel-container">
+        <!-- Layer Toggle -->
+        <div class="layer-toggle-container">
+            <div class="layer-toggle">
+                <button class="layer-btn active" data-layer="all">
+                    <svg class="layer-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    <span class="layer-label">All</span>
+                </button>
+                <button class="layer-btn" data-layer="core">
+                    <svg class="layer-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                    </svg>
+                    <span class="layer-label">Core</span>
+                </button>
+                <button class="layer-btn" data-layer="personal">
+                    <svg class="layer-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <circle cx="12" cy="12" r="6"></circle>
+                        <circle cx="12" cy="12" r="2"></circle>
+                    </svg>
+                    <span class="layer-label">Personal</span>
+                </button>
+                <button class="layer-btn" data-layer="community">
+                    <svg class="layer-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                    <span class="layer-label">Community</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Wheel Container -->
+        <div class="wheel-wrapper">
+            <div class="wheel-svg-container">
+                <svg
+                    id="wheel-svg"
+                    viewBox="0 0 400 400"
+                    class="wheel-svg"
+                    role="img"
+                    aria-label="Balanced Whole-Person Development Spectrum Wheel"
+                >
+                    <!-- Background glow -->
+                    <defs>
+                        <radialGradient id="bg-glow" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="hsl(222, 47%, 25%)" stop-opacity="0.1" />
+                            <stop offset="100%" stop-color="hsl(210, 40%, 98%)" stop-opacity="0" />
+                        </radialGradient>
+                    </defs>
+                    <circle cx="200" cy="200" r="195" fill="url(#bg-glow)" />
+                    
+                    <!-- Ring borders -->
+                    <circle cx="200" cy="200" r="60" fill="none" stroke="hsl(214, 32%, 91%)" stroke-width="1" opacity="0.5" />
+                    <circle cx="200" cy="200" r="100" fill="none" stroke="hsl(214, 32%, 91%)" stroke-width="1" opacity="0.4" />
+                    <circle cx="200" cy="200" r="150" fill="none" stroke="hsl(214, 32%, 91%)" stroke-width="1" opacity="0.3" />
+                    <circle cx="200" cy="200" r="190" fill="none" stroke="hsl(214, 32%, 91%)" stroke-width="1" opacity="0.2" />
+                    
+                    <!-- Segments will be inserted here by JavaScript -->
+                    <g id="wheel-segments"></g>
+                    
+                    <!-- Center circle -->
+                    <circle 
+                        cx="200" 
+                        cy="200" 
+                        r="55" 
+                        fill="hsl(210, 40%, 98%)"
+                        stroke="hsl(214, 32%, 91%)"
+                        stroke-width="2"
+                        class="center-circle"
+                    />
+                </svg>
+                
+                <!-- Center profile summary overlay -->
+                <div class="profile-summary-overlay">
+                    <div class="profile-summary" id="profile-summary">
+                        <div class="profile-label">My Profile</div>
+                        <div class="profile-content">
+                            <div class="profile-main">Balanced</div>
+                            <div class="profile-sub">Rate areas to see profile</div>
+                        </div>
+                        <div class="profile-avg">3.0 avg</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Instructions -->
+        <p class="wheel-instructions">
+            Click on any segment to explore and rate your development in each area. 
+            Your profile will update dynamically.
+        </p>
+
+        <!-- Segment Detail Panel -->
+        <div class="panel-overlay" id="panel-overlay">
+            <div class="panel-container" id="panel-container">
+                <button class="panel-close" id="panel-close" aria-label="Close panel">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+                <div class="panel-content" id="panel-content">
+                    <!-- Content will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="development-wheel.js"></script>
+</body>
+</html>

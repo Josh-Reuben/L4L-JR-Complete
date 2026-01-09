@@ -1,0 +1,273 @@
+/* ========================================
+   LIFECLUB PREVIEW SECTION
+   For main landing page - preview of LifeClub
+   Full-width immersive carousel
+   ======================================== */
+
+/* ========================================
+   CONTAINER
+   ======================================== */
+.lifeclub-preview {
+    position: relative;
+    width: 100%;
+    height: 90vh;
+    min-height: 650px;
+    overflow: hidden;
+    background: #0a0a0a;
+}
+
+/* ========================================
+   IMAGE CAROUSEL - LAYERED FADE
+   ======================================== */
+.lifeclub-preview-carousel {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.lifeclub-preview-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    z-index: 1;
+    transition: opacity 1.2s ease-in-out;
+}
+
+/* Next slide sits ready behind */
+.lifeclub-preview-slide.next {
+    opacity: 1;
+    z-index: 1;
+}
+
+/* Active slide on top, fades out to reveal next */
+.lifeclub-preview-slide.active {
+    opacity: 1;
+    z-index: 2;
+}
+
+.lifeclub-preview-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transform: scale(1);
+}
+
+.lifeclub-preview-slide.active img {
+    animation: lifeclub-preview-zoom 9s ease-out forwards;
+}
+
+@keyframes lifeclub-preview-zoom {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.06); }
+}
+
+/* ========================================
+   GRADIENT OVERLAY
+   ======================================== */
+.lifeclub-preview-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.2) 0%,
+        rgba(0, 0, 0, 0.15) 30%,
+        rgba(0, 0, 0, 0.4) 60%,
+        rgba(0, 0, 0, 0.75) 85%,
+        rgba(0, 0, 0, 0.9) 100%
+    );
+    z-index: 3;
+}
+
+/* ========================================
+   CONTENT - CENTERED, BOTTOM QUARTER
+   ======================================== */
+.lifeclub-preview-content {
+    position: absolute;
+    bottom: 12%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 4;
+    text-align: center;
+    width: 100%;
+    max-width: 900px;
+    padding: 0 24px;
+}
+
+/* Badge */
+.lifeclub-preview-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 22px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 28px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.lifeclub-preview-badge i {
+    font-size: 0.9rem;
+    color: #f0c674;
+}
+
+/* Main Title */
+.lifeclub-preview-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(2.2rem, 5.5vw, 3.8rem);
+    font-weight: 700;
+    color: white;
+    line-height: 1.2;
+    margin: 0 0 24px 0;
+}
+
+/* ========================================
+   ANIMATED WORD - CLEAN REVEAL
+   ======================================== */
+.lifeclub-preview-title .word-carousel {
+    display: block;
+    position: relative;
+    height: 1.2em;
+    overflow: hidden;
+}
+
+.lifeclub-preview-title .word-carousel .word {
+    position: absolute;
+    left: 0;
+    right: 0;
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    background: linear-gradient(135deg, #f0c674 0%, #e8a855 50%, #f4d58d 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.lifeclub-preview-title .word-carousel .word.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.lifeclub-preview-title .word-carousel .word.exit {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+/* Subtitle */
+.lifeclub-preview-subtitle {
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(0.95rem, 2vw, 1.15rem);
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.7;
+    margin: 0 auto 32px;
+    max-width: 580px;
+}
+
+/* CTA Button */
+.lifeclub-preview-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 26px;
+    background: transparent;
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.lifeclub-preview-cta:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.6);
+    transform: translateY(-2px);
+}
+
+.lifeclub-preview-cta i {
+    font-size: 0.85rem;
+    transition: transform 0.3s ease;
+}
+
+.lifeclub-preview-cta:hover i {
+    transform: translateX(3px);
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+@media (max-width: 1024px) {
+    .lifeclub-preview {
+        height: 85vh;
+        min-height: 600px;
+    }
+
+    .lifeclub-preview-content {
+        bottom: 10%;
+    }
+}
+
+@media (max-width: 768px) {
+    .lifeclub-preview {
+        height: 85vh;
+        min-height: 550px;
+    }
+
+    .lifeclub-preview-content {
+        bottom: 8%;
+        padding: 0 20px;
+    }
+
+    .lifeclub-preview-badge {
+        font-size: 0.7rem;
+        padding: 8px 18px;
+        letter-spacing: 1.5px;
+    }
+
+    .lifeclub-preview-subtitle {
+        font-size: 0.95rem;
+    }
+
+    .lifeclub-preview-cta {
+        padding: 11px 24px;
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .lifeclub-preview {
+        height: 90vh;
+        min-height: 500px;
+    }
+
+    .lifeclub-preview-content {
+        bottom: 6%;
+    }
+
+    .lifeclub-preview-badge {
+        margin-bottom: 20px;
+    }
+
+    .lifeclub-preview-title {
+        margin-bottom: 20px;
+    }
+
+    .lifeclub-preview-subtitle {
+        margin-bottom: 28px;
+    }
+}

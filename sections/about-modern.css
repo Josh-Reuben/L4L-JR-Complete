@@ -1,0 +1,320 @@
+/* ===============================================
+   MODERN ABOUT SECTION
+   Cool split-screen design with overlapping images
+   =============================================== */
+
+.section-about-modern {
+    position: relative;
+    padding: var(--spacing-3xl) 0;
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    overflow: hidden;
+}
+
+/* Grid Layout */
+.about-modern-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-3xl);
+    align-items: center;
+}
+
+/* ===============================================
+   LEFT CONTENT
+   =============================================== */
+
+.about-modern-content {
+    position: relative;
+    z-index: 2;
+}
+
+.about-modern-eyebrow {
+    display: inline-block;
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--lead4life-purple);
+    margin-bottom: var(--spacing-md);
+    text-transform: uppercase;
+}
+
+.about-modern-title {
+    font-size: var(--font-size-5xl);
+    font-weight: 800;
+    color: var(--primary-navy);
+    line-height: 1.1;
+    margin-bottom: var(--spacing-lg);
+    font-family: var(--font-heading);
+}
+
+.about-modern-intro {
+    font-size: var(--font-size-lg);
+    line-height: 1.7;
+    color: var(--neutral-dark);
+    margin-bottom: var(--spacing-2xl);
+    max-width: 600px;
+}
+
+/* Mini Stats Row */
+.about-modern-stats {
+    display: flex;
+    gap: var(--spacing-xl);
+    margin-bottom: var(--spacing-2xl);
+    padding: var(--spacing-lg) 0;
+    border-top: 2px solid rgba(26, 44, 78, 0.1);
+    border-bottom: 2px solid rgba(26, 44, 78, 0.1);
+}
+
+.stat-modern-item {
+    flex: 1;
+}
+
+.stat-modern-number {
+    font-size: var(--font-size-3xl);
+    font-weight: 800;
+    color: var(--primary-navy);
+    line-height: 1;
+    margin-bottom: var(--spacing-xs);
+    font-family: var(--font-heading);
+}
+
+.stat-modern-label {
+    font-size: var(--font-size-sm);
+    color: var(--neutral-gray);
+    font-weight: 500;
+}
+
+/* Values List */
+.about-modern-values {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.value-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+}
+
+.value-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.value-icon svg {
+    width: 24px;
+    height: 24px;
+    color: var(--neutral-white);
+}
+
+.value-text h4 {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--primary-navy);
+    margin: 0 0 4px 0;
+}
+
+.value-text p {
+    font-size: var(--font-size-base);
+    color: var(--neutral-gray);
+    margin: 0;
+}
+
+/* ===============================================
+   RIGHT IMAGES - Overlapping Cards
+   =============================================== */
+
+.about-modern-images {
+    position: relative;
+    height: 600px;
+}
+
+.image-card {
+    position: absolute;
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    transition: transform var(--transition-base);
+}
+
+.image-card:hover {
+    transform: translateY(-8px) scale(1.02);
+}
+
+.image-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Card 1 - Large, top-left */
+.image-card-1 {
+    top: 0;
+    left: 0;
+    width: 380px;
+    height: 450px;
+    z-index: 2;
+}
+
+/* Card 2 - Medium, bottom-right */
+.image-card-2 {
+    bottom: 0;
+    right: 0;
+    width: 320px;
+    height: 380px;
+    z-index: 3;
+}
+
+/* Accent Circle */
+.accent-circle {
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--lead4life-green) 0%, var(--lead4life-blue) 100%);
+    opacity: 0.15;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    filter: blur(40px);
+}
+
+/* ===============================================
+   RESPONSIVE DESIGN
+   =============================================== */
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .about-modern-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-2xl);
+    }
+
+    .about-modern-title {
+        font-size: var(--font-size-4xl);
+    }
+
+    .about-modern-stats {
+        gap: var(--spacing-md);
+    }
+
+    .stat-modern-number {
+        font-size: var(--font-size-2xl);
+    }
+
+    .about-modern-images {
+        height: 500px;
+        margin-top: var(--spacing-2xl);
+    }
+
+    .image-card-1 {
+        width: 320px;
+        height: 380px;
+    }
+
+    .image-card-2 {
+        width: 280px;
+        height: 330px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .section-about-modern {
+        padding: var(--spacing-2xl) 0;
+    }
+
+    .about-modern-title {
+        font-size: var(--font-size-3xl);
+    }
+
+    .about-modern-intro {
+        font-size: var(--font-size-base);
+    }
+
+    .about-modern-stats {
+        flex-direction: column;
+        gap: var(--spacing-md);
+        padding: var(--spacing-md) 0;
+    }
+
+    .stat-modern-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .stat-modern-number {
+        font-size: var(--font-size-xl);
+        margin: 0;
+    }
+
+    .about-modern-images {
+        height: 400px;
+    }
+
+    .image-card-1 {
+        width: 260px;
+        height: 310px;
+    }
+
+    .image-card-2 {
+        width: 220px;
+        height: 260px;
+    }
+
+    .accent-circle {
+        width: 180px;
+        height: 180px;
+    }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+    .about-modern-title {
+        font-size: var(--font-size-2xl);
+    }
+
+    .about-modern-stats {
+        gap: var(--spacing-sm);
+    }
+
+    .value-item {
+        gap: var(--spacing-sm);
+    }
+
+    .value-icon {
+        width: 45px;
+        height: 45px;
+    }
+
+    .value-text h4 {
+        font-size: var(--font-size-base);
+    }
+
+    .value-text p {
+        font-size: var(--font-size-sm);
+    }
+
+    .about-modern-images {
+        height: 350px;
+    }
+
+    .image-card-1 {
+        width: 220px;
+        height: 270px;
+    }
+
+    .image-card-2 {
+        width: 180px;
+        height: 220px;
+    }
+}

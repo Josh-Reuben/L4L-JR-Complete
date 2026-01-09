@@ -1,0 +1,110 @@
+<!-- ===============================================
+     UNIVERSAL NAVBAR COMPONENT
+     ===============================================
+
+     NEW STANDARDIZED COMPONENT - Use this instead of:
+     - MainNavbar.html
+     - Lead4LifeNavbar.html
+     - LifeClubNavbar.html
+
+     REQUIRED CSS (add to <head>):
+     <link rel="stylesheet" href="css/global.css">
+     <link rel="stylesheet" href="css/sections/navbar.css">
+
+     REQUIRED JS (add before </body>):
+     <script src="js/navbar.js"></script>
+
+     USAGE:
+     Just paste this entire file into your HTML where you want the navbar.
+     Customize the nav links as needed for each page.
+
+     =============================================== -->
+
+<!-- Component CSS -->
+<link rel="stylesheet" href="../css/global.css">
+<link rel="stylesheet" href="../css/sections/navbar.css">
+
+<!-- NAVBAR -->
+<nav class="navbar transparent" id="navbar">
+    <div class="navbar-container">
+        <!-- Logo Section -->
+        <a href="index.html" class="navbar-logo">
+            <img src="assets/logos/lead4life.png" alt="Lead4Life Logo">
+        </a>
+
+        <!-- Mobile Toggle -->
+        <button class="navbar-toggle" id="navbarToggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- Nav Links (Center) -->
+        <ul class="navbar-nav" id="navbarNav">
+            <li><a href="index.html" class="navbar-link">Home</a></li>
+            <li><a href="about.html" class="navbar-link">About</a></li>
+            <li><a href="overview.html" class="navbar-link">Overview</a></li>
+            <li><a href="lifeclub/index.html" class="navbar-link">LifeClub</a></li>
+            <li class="navbar-dropdown">
+                <a href="#" class="navbar-link navbar-link-dropdown">
+                    More
+                    <svg class="dropdown-icon" width="12" height="8" fill="none" stroke="currentColor" viewBox="0 0 12 8">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 1l5 5 5-5"/>
+                    </svg>
+                </a>
+                <ul class="navbar-dropdown-menu">
+                    <li><a href="testimonials.html" class="navbar-dropdown-link">Testimonials</a></li>
+                    <li><a href="clients.html" class="navbar-dropdown-link">Clients</a></li>
+                    <li><a href="gallery.html" class="navbar-dropdown-link">Gallery</a></li>
+                    <li><a href="faqs.html" class="navbar-dropdown-link">FAQs</a></li>
+                    <li><a href="resources.html" class="navbar-dropdown-link">Resources</a></li>
+                </ul>
+            </li>
+        </ul>
+
+        <!-- CTA Button (Right) -->
+        <div class="navbar-cta">
+            <a href="contact.html" class="btn btn-cta">Contact</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Mobile Menu Backdrop -->
+<div class="mobile-menu-backdrop" id="mobileMenuBackdrop"></div>
+
+<!-- Mobile Menu Overlay -->
+<div class="mobile-menu-overlay" id="mobileMenu">
+    <div class="mobile-menu-header">
+        <h5 class="mobile-menu-title">Menu</h5>
+        <button class="mobile-menu-close" id="mobileMenuClose">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/>
+            </svg>
+        </button>
+    </div>
+    <ul class="mobile-menu-nav">
+        <li><a href="index.html" class="mobile-nav-link">Home</a></li>
+        <li><a href="about.html" class="mobile-nav-link">About</a></li>
+        <li><a href="overview.html" class="mobile-nav-link">Overview</a></li>
+        <li><a href="lifeclub/index.html" class="mobile-nav-link">LifeClub</a></li>
+        <li><a href="programs.html" class="mobile-nav-link">Programs</a></li>
+        <li><a href="gallery.html" class="mobile-nav-link">Gallery</a></li>
+        <li class="mobile-dropdown">
+            <button class="mobile-dropdown-toggle">
+                More
+                <svg class="mobile-dropdown-icon" width="12" height="8" fill="none" stroke="currentColor" viewBox="0 0 12 8">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 1l5 5 5-5"/>
+                </svg>
+            </button>
+            <ul class="mobile-dropdown-menu">
+                <li><a href="testimonials.html" class="mobile-nav-link">Testimonials</a></li>
+                <li><a href="clients.html" class="mobile-nav-link">Clients</a></li>
+                <li><a href="faqs.html" class="mobile-nav-link">FAQs</a></li>
+                <li><a href="resources.html" class="mobile-nav-link">Resources</a></li>
+            </ul>
+        </li>
+    </ul>
+    <div class="mobile-menu-cta">
+        <a href="contact.html" class="btn btn-mobile-cta">Contact</a>
+    </div>
+</div>

@@ -1,0 +1,270 @@
+/* ===============================================
+   SEGMENT INTRODUCTION COMPONENT
+   Reusable introduction section for all 7 market segments
+   Text + Bento Grid layout with glass-morphism buttons
+   Max height: 80vh for compact design
+   =============================================== */
+
+/* Color Palette Variables */
+:root {
+    --foam-white: #E8FBFF;
+    --seafoam-bloom: #9FE7E7;
+    --shallow-reef: #6ECBD3;
+    --pelagic-blue: #289FB7;
+    --abyss-teal: #146B8C;
+    --keel-black: #0F1A1B;
+    --text-dark: #2c3e50;
+    --text-light: #6c757d;
+}
+
+/* Container */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+/* Section */
+.segment-introduction {
+    padding: 5rem 0;
+    background: var(--foam-white);
+    min-height: auto;
+    max-height: 80vh;
+    display: flex;
+    align-items: center;
+}
+
+/* Grid Layout - Text Left, Images Right */
+.introduction-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+}
+
+/* Text Content */
+.introduction-text .eyebrow {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--pelagic-blue);
+    margin-bottom: 0.75rem;
+}
+
+.introduction-text .section-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--keel-black);
+    margin-bottom: 1.25rem;
+    line-height: 1.2;
+}
+
+.introduction-text .lead-text {
+    font-size: 1.2rem;
+    color: #495057;
+    margin-bottom: 1.25rem;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+.introduction-text p {
+    font-size: 1.05rem;
+    color: var(--text-light);
+    line-height: 1.75;
+    margin-bottom: 2rem;
+}
+
+/* Glass-morphism Buttons */
+.intro-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.btn-glass {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 1.75rem;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(10px);
+    border: 1.5px solid rgba(40, 159, 183, 0.3);
+    border-radius: 50px;
+    color: var(--pelagic-blue);
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.btn-glass:hover {
+    background: rgba(255, 255, 255, 0.6);
+    border-color: var(--pelagic-blue);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(40, 159, 183, 0.15);
+}
+
+.btn-glass i {
+    font-size: 1.1rem;
+}
+
+/* Primary Glass Button */
+.btn-glass-primary {
+    background: rgba(40, 159, 183, 0.15);
+    border-color: var(--pelagic-blue);
+    color: var(--abyss-teal);
+}
+
+.btn-glass-primary:hover {
+    background: var(--pelagic-blue);
+    color: white;
+    border-color: var(--pelagic-blue);
+}
+
+/* Bento Grid Images */
+.introduction-images-bento {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 1.25rem;
+    height: 480px;
+}
+
+.bento-img {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.bento-img:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 15px 40px rgba(40, 159, 183, 0.15);
+}
+
+.bento-img.large {
+    grid-column: span 2;
+}
+
+.bento-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.bento-img:hover img {
+    transform: scale(1.05);
+}
+
+/* ===============================================
+   RESPONSIVE DESIGN
+   =============================================== */
+
+@media (max-width: 1200px) {
+    .container {
+        padding: 0 30px;
+    }
+
+    .introduction-grid {
+        gap: 3rem;
+    }
+
+    .introduction-text .section-title {
+        font-size: 2.2rem;
+    }
+
+    .introduction-images-bento {
+        height: 420px;
+    }
+}
+
+@media (max-width: 992px) {
+    .segment-introduction {
+        padding: 4rem 0;
+        max-height: none;
+    }
+
+    .introduction-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .introduction-images-bento {
+        height: 400px;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 0 20px;
+    }
+
+    .segment-introduction {
+        padding: 3.5rem 0;
+    }
+
+    .introduction-text .eyebrow {
+        font-size: 0.75rem;
+    }
+
+    .introduction-text .section-title {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+    }
+
+    .introduction-text .lead-text {
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+    }
+
+    .introduction-text p {
+        font-size: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .intro-buttons {
+        flex-direction: column;
+    }
+
+    .btn-glass {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .introduction-images-bento {
+        height: 350px;
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .segment-introduction {
+        padding: 3rem 0;
+    }
+
+    .introduction-text .section-title {
+        font-size: 1.75rem;
+    }
+
+    .introduction-text .lead-text {
+        font-size: 1.05rem;
+    }
+
+    .introduction-text p {
+        font-size: 0.95rem;
+    }
+
+    .btn-glass {
+        padding: 0.875rem 1.5rem;
+        font-size: 0.95rem;
+    }
+
+    .introduction-images-bento {
+        height: 300px;
+    }
+}

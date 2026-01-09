@@ -1,0 +1,186 @@
+/* ===============================================
+   VIDEO MODAL - Premium Agency Style
+   Video-agnostic system supporting Vimeo/Local
+   =============================================== */
+
+/* Modal Overlay - Dark backdrop */
+.video-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-lg);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+/* Show overlay */
+.video-modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Modal Container */
+.video-modal-container {
+    position: relative;
+    width: 100%;
+    max-width: 1100px;
+    background: var(--neutral-white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    transform: scale(0.9);
+    opacity: 0;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 0.4s ease;
+}
+
+/* Show modal with scale animation */
+.video-modal-overlay.active .video-modal-container {
+    transform: scale(1);
+    opacity: 1;
+}
+
+/* Video Wrapper - 16:9 aspect ratio (desktop) */
+.video-modal-video {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%; /* 16:9 aspect ratio */
+    background: #000;
+    overflow: hidden;
+}
+
+/* Vimeo iframe */
+.video-modal-video iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* Local video element */
+.video-modal-video video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Close Button - Top Right */
+.video-modal-close {
+    position: absolute;
+    top: -50px;
+    right: 0;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 10000;
+}
+
+.video-modal-close:hover {
+    background: rgba(255, 255, 255, 0.25);
+    border-color: rgba(255, 255, 255, 0.4);
+    transform: rotate(90deg);
+}
+
+.video-modal-close svg {
+    width: 20px;
+    height: 20px;
+    stroke: var(--neutral-white);
+    stroke-width: 2;
+}
+
+/* ===============================================
+   RESPONSIVE DESIGN
+   =============================================== */
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .video-modal-overlay {
+        padding: var(--spacing-md);
+    }
+
+    .video-modal-container {
+        max-width: 900px;
+    }
+}
+
+/* Mobile - 9:16 Vertical Video */
+@media (max-width: 768px) {
+    .video-modal-overlay {
+        padding: var(--spacing-md);
+    }
+
+    .video-modal-container {
+        max-width: 500px;
+        border: 3px solid var(--neutral-white);
+        border-radius: 20px;
+    }
+
+    /* 9:16 aspect ratio for vertical video */
+    .video-modal-video {
+        padding-bottom: 177.78%; /* 9:16 aspect ratio (16/9 * 100) */
+    }
+
+    .video-modal-close {
+        top: -50px;
+        right: 0;
+        width: 40px;
+        height: 40px;
+        background: rgba(255, 255, 255, 0.95);
+        border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .video-modal-close svg {
+        width: 20px;
+        height: 20px;
+        stroke: var(--primary-navy);
+    }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+    .video-modal-overlay {
+        padding: var(--spacing-sm);
+    }
+
+    .video-modal-container {
+        max-width: 400px;
+        border: 2px solid var(--neutral-white);
+        border-radius: 16px;
+    }
+
+    .video-modal-close {
+        top: -45px;
+        right: 0;
+        width: 36px;
+        height: 36px;
+    }
+
+    .video-modal-close svg {
+        width: 18px;
+        height: 18px;
+    }
+}

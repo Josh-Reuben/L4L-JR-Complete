@@ -1,0 +1,57 @@
+<!-- LEAD4LIFE ECOSYSTEM NAVBAR -->
+<!-- Used on: overview.html, schools.html, business.html, community.html, and all Lead4Life child pages -->
+
+<!-- Required CSS -->
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/sections/navbar.css">
+
+<!-- Required JS -->
+<script src="../js/navbar.js"></script>
+
+<nav class="navbar transparent" id="navbar">
+    <div class="navbar-container">
+        <!-- Logo Section -->
+        <a href="index.html" class="navbar-logo">
+            <img src="assets/logos/lead4life.png" alt="Lead4Life Logo">
+        </a>
+
+        <!-- Mobile Toggle -->
+        <button class="navbar-toggle" id="navbarToggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- Nav Links (Center) -->
+        <ul class="navbar-nav" id="navbarNav">
+            <li><a href="index.html" class="navbar-link">Home</a></li>
+            <li><a href="schools.html" class="navbar-link">Schools</a></li>
+            <li><a href="business.html" class="navbar-link">Business</a></li>
+            <li><a href="community.html" class="navbar-link">Community</a></li>
+            <li class="navbar-dropdown">
+                <a href="#" class="navbar-link navbar-link-dropdown">
+                    Extra
+                    <svg class="dropdown-icon" width="12" height="8" fill="none" stroke="currentColor" viewBox="0 0 12 8">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 1l5 5 5-5"/>
+                    </svg>
+                </a>
+                <ul class="navbar-dropdown-menu">
+                    <li><a href="testimonials.html" class="navbar-dropdown-link">Testimonials</a></li>
+                    <li><a href="gallery.html" class="navbar-dropdown-link">Gallery</a></li>
+                    <li><a href="clients.html" class="navbar-dropdown-link">Clients</a></li>
+                    <li><a href="faqs.html" class="navbar-dropdown-link">FAQs</a></li>
+                    <li><a href="resources.html" class="navbar-dropdown-link">Resources</a></li>
+                    <li><a href="product-suites.html" class="navbar-dropdown-link">Product Suites</a></li>
+                </ul>
+            </li>
+        </ul>
+
+        <!-- CTA Button (Right) -->
+        <div class="navbar-cta">
+            <a href="contact.html" class="btn btn-cta">Contact</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Mobile Menu Backdrop -->
+<div class="mobile-menu-backdrop" id="mobileMenuBackdrop"></div>

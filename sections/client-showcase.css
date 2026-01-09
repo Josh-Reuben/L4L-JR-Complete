@@ -1,0 +1,272 @@
+/* ===============================================
+   CLIENT SHOWCASE SECTION
+   Dual-direction logo sliders only (stats removed)
+   =============================================== */
+
+.section-client-showcase {
+    position: relative;
+    padding: var(--spacing-2xl) 0;
+    background-color: var(--neutral-white);
+    overflow: hidden;
+}
+
+/* Header */
+.showcase-header {
+    text-align: center;
+    margin-bottom: var(--spacing-2xl);
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.showcase-title {
+    font-size: var(--font-size-3xl);
+    color: var(--primary-navy);
+    font-weight: 700;
+    margin: 0 0 var(--spacing-sm) 0;
+}
+
+.showcase-subtitle {
+    font-size: var(--font-size-base);
+    color: var(--neutral-dark);
+    line-height: 1.7;
+    margin: 0;
+    opacity: 0.85;
+}
+
+/* ===============================================
+   STATS REMOVED - Hidden with display: none
+   =============================================== */
+
+.stats-container {
+    display: none;
+}
+
+.stat-item {
+    display: none;
+}
+
+.stat-number {
+    display: none;
+}
+
+.stat-label {
+    display: none;
+}
+
+/* ===============================================
+   LOGO SLIDERS
+   =============================================== */
+
+.logo-sliders {
+    position: relative;
+    width: 100%;
+    margin-top: 0;
+}
+
+.logo-slider {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: var(--spacing-sm) 0;
+}
+
+.logo-slider:not(:last-child) {
+    margin-bottom: 0;  /* No gap between sliders */
+}
+
+/* Fade gradients on left and right edges */
+.logo-slider::before,
+.logo-slider::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 150px;
+    height: 100%;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.logo-slider::before {
+    left: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 1) 0%,
+        rgba(255, 255, 255, 0.8) 30%,
+        rgba(255, 255, 255, 0) 100%
+    );
+}
+
+.logo-slider::after {
+    right: 0;
+    background: linear-gradient(
+        270deg,
+        rgba(255, 255, 255, 1) 0%,
+        rgba(255, 255, 255, 0.8) 30%,
+        rgba(255, 255, 255, 0) 100%
+    );
+}
+
+/* Logo track - contains all logos */
+.logo-track {
+    display: flex;
+    gap: var(--spacing-lg);  /* Reduced from 2xl - about 20% decrease */
+    width: fit-content;
+}
+
+/* Scroll left animation (for right-moving slider) */
+.logo-slider[data-direction="right"] .logo-track {
+    animation: scroll-right 40s linear infinite;
+}
+
+/* Scroll right animation (for left-moving slider) */
+.logo-slider[data-direction="left"] .logo-track {
+    animation: scroll-left 40s linear infinite;
+}
+
+/* Pause on hover */
+.logo-slider:hover .logo-track {
+    animation-play-state: paused;
+}
+
+/* Individual logo items - 25% Bigger with Shine Effect */
+.logo-item {
+    flex-shrink: 0;
+    width: 300px;    /* Increased 25% from 240px */
+    height: 175px;   /* Increased 25% from 140px */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-xl);
+    background-color: var(--neutral-light);
+    border-radius: var(--border-radius-lg);
+    transition: all var(--transition-base);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Shine effect - Vertical sweep */
+.logo-item::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -100%;
+    width: 50%;
+    height: 200%;
+    background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.1) 20%,
+        rgba(255, 255, 255, 0.3) 50%,
+        rgba(255, 255, 255, 0.1) 80%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    transform: skewX(-20deg);
+    animation: shine 8s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes shine {
+    0% {
+        left: -100%;
+    }
+    20%, 100% {
+        left: 200%;
+    }
+}
+
+.logo-item:hover {
+    background-color: rgba(26, 44, 78, 0.08);
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+.logo-item img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    filter: grayscale(0%) opacity(0.85);
+    transition: filter var(--transition-base);
+    position: relative;
+    z-index: 2;
+}
+
+.logo-item:hover img {
+    filter: grayscale(0%) opacity(1);
+}
+
+/* ===============================================
+   KEYFRAME ANIMATIONS
+   =============================================== */
+
+@keyframes scroll-right {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes scroll-left {
+    0% {
+        transform: translateX(-50%);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+
+/* ===============================================
+   RESPONSIVE DESIGN
+   =============================================== */
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .section-client-showcase {
+        padding: var(--spacing-xl) 0;
+    }
+
+    .logo-item {
+        width: 225px;  /* 25% larger */
+        height: 125px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .section-client-showcase {
+        padding: var(--spacing-xl) 0;
+    }
+
+    .showcase-title {
+        font-size: var(--font-size-2xl);
+    }
+
+    .logo-item {
+        width: 175px;  /* 25% larger */
+        height: 106px;
+        padding: var(--spacing-lg);
+    }
+
+    .logo-slider::before,
+    .logo-slider::after {
+        width: 80px;
+    }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+    .logo-item {
+        width: 144px;  /* 25% larger */
+        height: 88px;
+        padding: var(--spacing-md);
+    }
+
+    .logo-track {
+        gap: var(--spacing-lg);
+    }
+}

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Segment Introduction Component</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* Reset for standalone preview */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Component CSS -->
+    <link rel="stylesheet" href="../css/components/segment-introduction.css">
+</head>
+<body>
+
+<!-- SEGMENT INTRODUCTION COMPONENT -->
+<!--
+    USAGE: When copying to your page, copy ONLY the <section> below (not the <head> or <body> tags)
+
+    REQUIRED CSS: css/components/segment-introduction.css
+    REQUIRED: Bootstrap Icons CDN and Poppins/Inter fonts from Google Fonts
+
+    TO CUSTOMIZE:
+    - Change the eyebrow text (e.g., "FOR CORPORATES", "FOR SCHOOLS", etc.)
+    - Update section title
+    - Modify paragraphs (lead-text and regular paragraph)
+    - Change button text and links
+    - Replace images in the bento grid
+-->
+
+<section class="segment-introduction">
+    <div class="container">
+        <div class="introduction-grid">
+            <!-- Text Content -->
+            <div class="introduction-text">
+                <span class="eyebrow">FOR CORPORATES</span>
+                <h2 class="section-title">Building High-Performance Teams Through Experiential Learning</h2>
+
+                <p class="lead-text">Transform your organization with immersive leadership development programs designed specifically for corporate environments.</p>
+
+                <p>Our corporate programs combine outdoor challenges, strategic team-building, and evidence-based leadership principles to create lasting behavioral change. We partner with organizations of all sizes to develop resilient leaders, strengthen team dynamics, and foster a culture of innovation and excellence.</p>
+
+                <!-- Glass Buttons -->
+                <div class="intro-buttons">
+                    <a href="gallery.html" class="btn-glass">
+                        <i class="bi bi-images"></i>
+                        <span>View Gallery</span>
+                    </a>
+                    <a href="contact.html" class="btn-glass btn-glass-primary">
+                        <i class="bi bi-envelope"></i>
+                        <span>Inquire Now</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Bento Grid Images -->
+            <div class="introduction-images-bento">
+                <div class="bento-img large">
+                    <img src="../assets/images/lead4life/484956228_4016918228527062_2240926715320914428_n.jpg" alt="Team collaboration">
+                </div>
+                <div class="bento-img small">
+                    <img src="../assets/images/lead4life/485759549_4018824971669721_8377591903283124410_n.jpg" alt="Leadership development">
+                </div>
+                <div class="bento-img small">
+                    <img src="../assets/images/main/485278128_4018850031667215_6889572286447651099_n.jpg" alt="Team building">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>

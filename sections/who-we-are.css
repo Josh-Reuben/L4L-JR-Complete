@@ -1,0 +1,448 @@
+/* ===============================================
+   WHO WE ARE - PREMIUM LIGHT LAYOUT
+   High-end, clean, conversion-focused
+   =============================================== */
+
+.section-who-we-are {
+    position: relative;
+    min-height: 95vh;
+    padding: var(--spacing-3xl) 0;
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 50%, #ffffff 100%);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+/* Bottom gradient border - Lead4Life brand colors */
+.section-who-we-are::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--lead4life-purple), var(--lead4life-green), var(--lead4life-blue));
+    z-index: 10;
+}
+
+/* Subtle background pattern for depth */
+.section-who-we-are::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 20% 50%, rgba(198, 211, 39, 0.02) 0%, transparent 50%),
+                      radial-gradient(circle at 80% 80%, rgba(73, 101, 164, 0.02) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+/* Main Container */
+.who-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Grid Layout */
+.who-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-3xl);
+    align-items: center;
+}
+
+/* ===============================================
+   LEFT COLUMN - Text & Hero Image
+   =============================================== */
+
+.who-left {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+/* Eyebrow Label */
+.who-eyebrow {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--neutral-gray);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+/* Title with Accent */
+.who-title {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 800;
+    color: var(--primary-navy);
+    line-height: 1.1;
+    margin-bottom: var(--spacing-sm);
+    font-family: var(--font-heading);
+}
+
+.who-title-accent {
+    color: var(--lead4life-green);
+    display: block;
+}
+
+/* Hero Image - Large dominant image */
+.who-hero-image {
+    width: 100%;
+    height: 420px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    position: relative;
+}
+
+.who-hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* ===============================================
+   RIGHT COLUMN - Cards, Content, Stats, Video
+   =============================================== */
+
+.who-right {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+/* Top Cards Row */
+.who-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-md);
+}
+
+.who-card {
+    position: relative;
+    height: 180px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    transition: transform 0.3s ease;
+}
+
+.who-card:hover {
+    transform: translateY(-4px);
+}
+
+.who-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Floating Tags on Images */
+.who-card-tag {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--primary-navy);
+    letter-spacing: 0.5px;
+}
+
+/* Description Text */
+.who-description {
+    font-size: var(--font-size-base);
+    line-height: 1.8;
+    color: var(--neutral-dark);
+    max-width: 580px;
+}
+
+/* Stats Row */
+.who-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-lg);
+    padding: var(--spacing-lg) 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.who-stat-item {
+    text-align: left;
+}
+
+.who-stat-number {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--primary-navy);
+    line-height: 1;
+    margin-bottom: 6px;
+    font-family: var(--font-heading);
+}
+
+.who-stat-label {
+    font-size: 12px;
+    color: var(--neutral-gray);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Video CTA Section */
+.who-video-cta {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+/* Profile Avatars */
+.who-avatars {
+    display: flex;
+    align-items: center;
+}
+
+.who-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--neutral-white);
+    margin-left: -12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.who-avatar:first-child {
+    margin-left: 0;
+}
+
+.who-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Play Button */
+.who-play-button {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    background: rgba(26, 44, 78, 0.06);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(26, 44, 78, 0.12);
+    padding: 12px 24px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.who-play-button:hover {
+    background: rgba(26, 44, 78, 0.1);
+    border-color: rgba(26, 44, 78, 0.18);
+    transform: translateY(-2px);
+}
+
+.who-play-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--primary-navy);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--neutral-white);
+}
+
+.who-play-icon svg {
+    width: 14px;
+    height: 14px;
+    margin-left: 2px;
+}
+
+.who-play-text {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--primary-navy);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* ===============================================
+   RESPONSIVE DESIGN
+   =============================================== */
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .who-container {
+        padding: 0 30px;
+    }
+
+    .who-grid {
+        gap: var(--spacing-xl);
+    }
+
+    .who-hero-image {
+        height: 340px;
+    }
+
+    .who-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--spacing-md);
+    }
+}
+
+/* Medium Tablet */
+@media (max-width: 968px) {
+    .section-who-we-are {
+        padding: var(--spacing-2xl) 0;
+        min-height: auto;
+    }
+
+    .who-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-xl);
+        align-items: stretch;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Reorder for mobile: Title, Hero, Description, Cards, Stats, Video */
+    .who-left {
+        display: contents;
+    }
+
+    .who-right {
+        display: contents;
+    }
+
+    .who-eyebrow {
+        order: 1;
+        text-align: center;
+    }
+
+    .who-title {
+        order: 2;
+        text-align: center;
+    }
+
+    .who-hero-image {
+        order: 3;
+        height: 320px;
+    }
+
+    .who-description {
+        order: 4;
+        text-align: center;
+        max-width: 100%;
+    }
+
+    .who-cards {
+        order: 5;
+        height: auto;
+    }
+
+    .who-stats {
+        order: 6;
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: var(--spacing-lg) var(--spacing-xl);
+        padding: var(--spacing-lg) 0;
+        margin-top: var(--spacing-md);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        width: 100%;
+    }
+
+    .who-stat-item {
+        text-align: center;
+        display: block;
+    }
+
+    .who-video-cta {
+        order: 7;
+        justify-content: center;
+        margin-top: var(--spacing-md);
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .who-container {
+        padding: 0 20px;
+    }
+
+    .who-title {
+        font-size: 1.75rem;
+    }
+
+    .who-hero-image {
+        height: 280px;
+    }
+
+    .who-cards {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-sm);
+    }
+
+    .who-card {
+        height: 200px;
+    }
+
+    .who-description {
+        font-size: var(--font-size-sm);
+    }
+
+    .who-stats {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: var(--spacing-lg) var(--spacing-xl);
+        padding: var(--spacing-md) 0;
+        row-gap: var(--spacing-lg);
+        width: 100%;
+    }
+
+    .who-stat-item {
+        text-align: center;
+        display: block;
+    }
+
+    .who-stat-number {
+        font-size: 1.75rem;
+    }
+
+    .who-stat-label {
+        font-size: 11px;
+    }
+
+    .who-video-cta {
+        flex-direction: column;
+        align-items: center;
+        gap: var(--spacing-md);
+    }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+    .who-title {
+        font-size: 1.5rem;
+    }
+
+    .who-hero-image {
+        height: 240px;
+    }
+
+    .who-card {
+        height: 180px;
+    }
+
+    .who-stats {
+        grid-template-columns: 1fr;
+    }
+}
